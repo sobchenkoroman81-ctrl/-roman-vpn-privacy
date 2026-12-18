@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Roman VPN Proxy 1.0.2</title>
+  <style>body{max-width:780px;margin:2rem auto;padding:0 1.2rem;font:16px/1.6 system-ui,sans-serif;color:#142332}h1,h2{line-height:1.25}a{color:#075b9c}li{margin:.35rem 0}small{color:#526579}</style>
+</head>
+<body>
+  <p><a href="PRIVACY-POLICY-RU.html" lang="ru">Русский</a></p>
+  <h1>Roman VPN Proxy Privacy Policy</h1>
+  <p><strong>Developer:</strong> Sobchenko Studio. <strong>Applies to version:</strong> 1.0.2.</p>
+
+  <h2>Purpose</h2>
+  <p>Roman VPN Proxy controls <em>browser</em> proxy routing according to the user's rules. The extension does not create a system-wide VPN or an SSH/MASQUE tunnel. Those transports require a separate compatible local Roman VPN Windows client or another proxy chosen by the user.</p>
+
+  <h2>Data handled</h2>
+  <ul>
+    <li>Domain names in PROXY/DIRECT rules and website addresses needed to select a route. When the user clicks Add current site, the extension reads the active tab URL once, extracts its hostname, and places it in the form. It does not store the full URL as browsing history.</li>
+    <li>The selected mode, profile labels, proxy types, the addresses or IP addresses of user-selected proxy servers, and ports.</li>
+    <li>The category and time of the last proxy error. If settings restoration fails, the error text may include a domain from an invalid rule.</li>
+  </ul>
+  <p>This information is used to apply rules, display settings, and diagnose errors. It remains in <code>chrome.storage.local</code> on the user's device until settings are changed or deleted. <code>chrome.storage.sync</code> is not used. The extension does not keep a chronological browsing log or user activity log.</p>
+
+  <h2>Local client and network routing</h2>
+  <p>For an optional local-client check, the extension requests <code>GET http://127.0.0.1:1082/health</code> and reads <code>socks5Ready</code>. The request contains no visited-site domains. When this service is unavailable, the UI shows Unverified; applying rules alone does not establish that the proxy is reachable.</p>
+  <p>When the user enables rules, the browser sends selected connections through the configured proxy. That proxy's operator may see destination addresses and ordinary network metadata. Content protection depends on the website protocol and the selected proxy: the extension does not add encryption to SOCKS5 or HTTP proxies; HTTPS connections to websites use the browser's and website's own mechanisms. DIRECT rules connect without the selected proxy.</p>
+
+  <h2>Sharing, export, and third-party services</h2>
+  <p>In the audited version 1.0.2 code, the extension does not send settings, site addresses, or telemetry to Sobchenko Studio and does not request external IP-check services. It contains no analytics, advertising, or remotely hosted executable code. Users may manually export settings to a JSON file or import such a file; export does not occur automatically. If a user shares the exported file, its subsequent handling is controlled by the recipient.</p>
+  <p>The extension does not read page contents, personal communications, cookies, website credentials, health information, or payment information. Proxy authentication is not supported in this version: password and key fields are rejected when processing a profile. Do not place secrets in free-form profile labels or domain rules.</p>
+
+  <h2>Control and security</h2>
+  <p>Profiles and rules can be edited in the UI, and export is initiated by the user. Removal of the extension and its local data is handled by the browser under its rules. The extension relies on browser-profile and operating-system protections and does not claim to encrypt settings at rest itself.</p>
+
+  <h2>Limited Use</h2>
+  <p>Information received from Google Chrome APIs is used only for the stated proxy-routing purpose and related settings and diagnostics. This use complies with the Chrome Web Store User Data Policy, including the Limited Use requirements. Data is not used for personalized advertising, data sales, or creditworthiness decisions.</p>
+
+  <h2>Contact</h2>
+  <p>For privacy questions, use the Sobchenko Studio contact or support channel shown on the Roman VPN Proxy Chrome Web Store listing after publication. The developer should verify that this channel is available before publishing.</p>
+  <small>This page is prepared for public HTTPS hosting. A local file is not itself a published privacy policy.</small>
+</body>
+</html>
